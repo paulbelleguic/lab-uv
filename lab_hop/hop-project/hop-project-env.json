@@ -1,1 +1,12 @@
-{"variables":[]}
+{
+  "variables": [
+    {
+      "name": "LAB_BUCKET_NAME",
+      "value": "user-p-belleguic-ece"
+    },
+    {
+      "name": "AWS_S3_ENDPOINT",
+      "value": "s3.seaweedfs.adm.adaltas.cloud"
+    }
+  ]
+}

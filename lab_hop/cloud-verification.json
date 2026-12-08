@@ -1,0 +1,11 @@
+{
+  "users": 50,
+  "with_city": 44,
+  "orders": 2829,
+  "units": 8615,
+  "first_order": "2020-01-01 00:02:17.891+00",
+  "last_order": "2020-04-27 20:12:06.167+00",
+  "orphans": 0,
+  "engine": "Hop local engine inside Onyxia, reading and writing S3",
+  "status": "OK"
+}

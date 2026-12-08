@@ -1,0 +1,9 @@
+{
+  "cacheTtlSeconds": "5",
+  "partSize": "5MB",
+  "pathStyleAccess": true,
+  "endpoint": "https://${AWS_S3_ENDPOINT}",
+  "name": "onyxia",
+  "authenticationType": "DEFAULT",
+  "region": "us-east-1"
+}

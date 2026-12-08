@@ -11,7 +11,7 @@
       <parameter>
         <name>DATA_ROOT</name>
         <description />
-        <default_value>${PROJECT_HOME}/data</default_value>
+        <default_value>onyxia://${LAB_BUCKET_NAME}</default_value>
       </parameter>
     </parameters>
     <name>silver-users</name>
