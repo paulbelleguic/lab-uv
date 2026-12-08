@@ -1,0 +1,98 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hop-web-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hop-web
+  labels:
+    app.kubernetes.io/name: hop-web
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: hop-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: hop-web
+    spec:
+      securityContext:
+        fsGroup: 501
+      containers:
+        - name: hop
+          image: docker.io/apache/hop-web:2.19.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2000Mi
+          envFrom:
+            - secretRef:
+                name: hop-s3
+          volumeMounts:
+            - name: server-xml
+              mountPath: /usr/local/tomcat/conf/server.xml
+              subPath: server.xml
+            - name: data
+              mountPath: /home/hop/hop-project
+      volumes:
+        - name: server-xml
+          configMap:
+            name: hop-web-server-xml
+        - name: data
+          persistentVolumeClaim:
+            claimName: hop-web-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hop-web
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: hop-web
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hop-web-user-p-belleguic-ece
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: hop-web-user-p-belleguic-ece.lab.adm.adaltas.cloud
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hop-web
+                port:
+                  number: 8080
+  tls:
+    - hosts:
+        - hop-web-user-p-belleguic-ece.lab.adm.adaltas.cloud
