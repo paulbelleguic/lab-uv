@@ -1,0 +1,182 @@
+TP Iceberg : parcours principal, sans les exercices.
+Reprise apres interruption : les trois commandes avaient deja ete ajoutees; elles ne sont pas ajoutees une seconde fois.
+
+SPARK: "4.1.1"
+BEFORE: {
+  "orders": 2833,
+  "quantity": 8624
+}
+SCHEMA_BEFORE: "struct<order_id:string,user_id:string,ordered_at:timestamp,quantity:int,product:string>"
+SNAPSHOTS_BEFORE: [
+  {
+    "snapshot_id": 4322956870817505069,
+    "parent_id": null,
+    "operation": "overwrite",
+    "committed_at": "2026-10-23 18:21:28.103000"
+  },
+  {
+    "snapshot_id": 2811261683321484159,
+    "parent_id": 4322956870817505069,
+    "operation": "append",
+    "committed_at": "2026-11-16 10:50:55.754000"
+  },
+  {
+    "snapshot_id": 5801769397230047901,
+    "parent_id": 2811261683321484159,
+    "operation": "append",
+    "committed_at": "2026-12-08 10:48:44.282000"
+  }
+]
+FILES_BEFORE: [
+  {
+    "file_path": "s3a://user-p-belleguic-ece/warehouse/silver/orders/data/00000-9-148ccaf1-41da-47bf-b9a9-85d47956f6a5-0-00001.parquet",
+    "file_format": "PARQUET",
+    "record_count": 3,
+    "file_size_in_bytes": 1972
+  },
+  {
+    "file_path": "s3a://user-p-belleguic-ece/warehouse/silver/orders/data/00000-8-4efcd221-1145-419c-be6e-4fd7c934ec24-0-00001.parquet",
+    "file_format": "PARQUET",
+    "record_count": 1,
+    "file_size_in_bytes": 1927
+  },
+  {
+    "file_path": "s3a://user-p-belleguic-ece/warehouse/silver/orders/data/00000-9-0ae06e87-03b5-4fad-bfaf-9904b301515e-0-00001.parquet",
+    "file_format": "PARQUET",
+    "record_count": 2829,
+    "file_size_in_bytes": 84055
+  }
+]
+AFTER_THREE_ORDERS: 2833
+TIME_TRAVEL: {
+  "first_snapshot": 4322956870817505069,
+  "first_count": 2829,
+  "before_batch_snapshot": 2811261683321484159,
+  "before_batch_count": 2830,
+  "after_batch_count": 2833
+}
+SCHEMA_AFTER: [
+  {
+    "col_name": "order_id",
+    "data_type": "string",
+    "comment": null
+  },
+  {
+    "col_name": "user_id",
+    "data_type": "string",
+    "comment": null
+  },
+  {
+    "col_name": "ordered_at",
+    "data_type": "timestamp",
+    "comment": null
+  },
+  {
+    "col_name": "quantity",
+    "data_type": "int",
+    "comment": null
+  },
+  {
+    "col_name": "product",
+    "data_type": "string",
+    "comment": null
+  },
+  {
+    "col_name": "source",
+    "data_type": "string",
+    "comment": null
+  }
+]
+SCHEMA_REWROTE_DATA_FILES: false
+FINAL: {
+  "orders": 2834,
+  "quantity": 8626
+}
+SOURCE_COUNTS: [
+  {
+    "source": null,
+    "orders": 2833
+  },
+  {
+    "source": "spark",
+    "orders": 1
+  }
+]
+SNAPSHOTS_AFTER: [
+  {
+    "snapshot_id": 4322956870817505069,
+    "parent_id": null,
+    "operation": "overwrite",
+    "committed_at": "2026-10-23 18:21:28.103000"
+  },
+  {
+    "snapshot_id": 2811261683321484159,
+    "parent_id": 4322956870817505069,
+    "operation": "append",
+    "committed_at": "2026-11-16 10:50:55.754000"
+  },
+  {
+    "snapshot_id": 5801769397230047901,
+    "parent_id": 2811261683321484159,
+    "operation": "append",
+    "committed_at": "2026-12-08 10:48:44.282000"
+  },
+  {
+    "snapshot_id": 8378114245223226315,
+    "parent_id": 5801769397230047901,
+    "operation": "append",
+    "committed_at": "2026-12-08 10:52:38.631000"
+  }
+]
+FILES_AFTER: [
+  {
+    "file_path": "s3a://user-p-belleguic-ece/warehouse/silver/orders/data/00000-18-8744ad0e-5d88-4938-9b00-5a753c273f9a-0-00001.parquet",
+    "file_format": "PARQUET",
+    "record_count": 1,
+    "file_size_in_bytes": 2201
+  },
+  {
+    "file_path": "s3a://user-p-belleguic-ece/warehouse/silver/orders/data/00000-9-148ccaf1-41da-47bf-b9a9-85d47956f6a5-0-00001.parquet",
+    "file_format": "PARQUET",
+    "record_count": 3,
+    "file_size_in_bytes": 1972
+  },
+  {
+    "file_path": "s3a://user-p-belleguic-ece/warehouse/silver/orders/data/00000-8-4efcd221-1145-419c-be6e-4fd7c934ec24-0-00001.parquet",
+    "file_format": "PARQUET",
+    "record_count": 1,
+    "file_size_in_bytes": 1927
+  },
+  {
+    "file_path": "s3a://user-p-belleguic-ece/warehouse/silver/orders/data/00000-9-0ae06e87-03b5-4fad-bfaf-9904b301515e-0-00001.parquet",
+    "file_format": "PARQUET",
+    "record_count": 2829,
+    "file_size_in_bytes": 84055
+  }
+]
+METADATA_LOG: [
+  {
+    "timestamp": "2026-10-23 18:21:28.104000",
+    "file": "s3a://user-p-belleguic-ece/warehouse/silver/orders/metadata/v1.metadata.json"
+  },
+  {
+    "timestamp": "2026-11-16 10:50:56.166000",
+    "file": "s3a://user-p-belleguic-ece/warehouse/silver/orders/metadata/00000-fdc1e374-6693-4a3b-9aab-9e213f196ef4.metadata.json"
+  },
+  {
+    "timestamp": "2026-12-08 10:48:45.602000",
+    "file": "s3a://user-p-belleguic-ece/warehouse/silver/orders/metadata/00001-05abb758-d791-4fcd-9563-617bf2209dff.metadata.json"
+  },
+  {
+    "timestamp": "2026-12-08 10:52:35.619000",
+    "file": "s3a://user-p-belleguic-ece/warehouse/silver/orders/metadata/00002-525ee3d5-3e59-43ae-bf3a-f4ab4e4f0371.metadata.json"
+  },
+  {
+    "timestamp": "2026-12-08 10:52:38.891000",
+    "file": "s3a://user-p-belleguic-ece/warehouse/silver/orders/metadata/00003-e2a0c638-18c1-4fa9-a1be-baa5e3a62a57.metadata.json"
+  }
+]
+PLAIN_PARQUET_COUNT: 2830
+COMPARISON: "Parquet stores rows in files. Iceberg adds schemas, manifests and snapshots. Time travel resolves the chosen snapshot and its existing data files; it requires those files to remain available. Schema evolution updates table metadata without rewriting existing files. A catalog coordinates the current metadata pointer for atomic commits across engines."
+ADAPTATIONS: "Existing table kept; all writes use Polaris to preserve its catalog pointer. The SQL insert intentionally follows the lab, reusing an existing order_id. Exercises and warehouse deletion are excluded; warehouse is retained for Polaris/Trino."
+CORE_LAB: "OK"
