@@ -1,0 +1,15 @@
+{
+  "users": {
+    "users": 50,
+    "with_city": 44
+  },
+  "orders": {
+    "orders": 2829,
+    "units": 8615,
+    "first_order": "2020-01-01 00:02:17.891+00",
+    "last_order": "2020-04-27 20:12:06.167+00"
+  },
+  "orphans": 0,
+  "millisecond_precision": true,
+  "status": "OK"
+}
